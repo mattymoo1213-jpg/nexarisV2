@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Nexaris</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: black;
+      color: #00ffcc;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-size: 16px;
+      background: #00ffcc;
+      border: none;
+      cursor: pointer;
+    }
+
+    #output {
+      margin-top: 25px;
+      font-size: 18px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>NEXARIS SYSTEM</h1>
+
+  <input id="input" placeholder="Ask Nexaris..." />
+  <br>
+  <button onclick="runNexaris()">Send</button>
+
+  <div id="output">System ready.</div>
+
+  <script>
+    function speak(text) {
+      let speech = new SpeechSynthesisUtterance(text);
+      speech.rate = 1;
+      speech.pitch = 1;
+      speech.lang = "en-US";
+      window.speechSynthesis.speak(speech);
+    }
+
+    function runNexaris() {
+      let input = document.getElementById("input").value.toLowerCase();
+      let output = document.getElementById("output");
+      let response = "";
+
+      if (input.includes("hello")) {
+        response = "Nexaris online.";
+      }
+      else if (input.includes("who are you")) {
+        response = "I am Nexaris, your personal AI system.";
+      }
+      else if (input.includes("status")) {
+        response = "All systems operational.";
+      }
+      else if (input.includes("activate")) {
+        response = "System activated.";
+      }
+      else if (input.includes("time")) {
+        response = "Current time is " + new Date().toLocaleTimeString();
+      }
+      else {
+        response = "You said: " + input;
+      }
+
+      output.innerText = response;
+      speak(response);
+    }
+  </script>
+
+</body>
+</html>
